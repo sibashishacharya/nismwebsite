@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIBASHISH ACHARYA | NISM-VIII & NISM-XV Structured Training Programs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brandBlack: '#0D0D0D',
+            brandSurface: '#14171D',
+            brandSurfaceLight: '#1B1F27',
+            brandGold: '#F5B81D',
+            brandGoldDark: '#D49B1A',
+            brandWhatsApp: '#16A34A',
+            brandWhatsAppBright: '#25D366',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Brand Color & Gold Gradient Utilities */
+    body {
+      background-color: #0D0D0D;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .gold-border-card {
+      background-color: #14171D;
+      border: 1.5px solid rgba(245, 184, 29, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(245, 184, 29, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gold-border-card:hover {
+      border-color: #F5B81D;
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.9), 0 0 28px rgba(245, 184, 29, 0.14);
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F5B81D 0%, #D49B1A 100%);
+    }
+
+    .gold-gradient-bg:hover {
+      background: linear-gradient(135deg, #FFC633 0%, #E0A41E 100%);
+    }
+
+    .gold-glow-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #F5B81D 50%, transparent 100%);
+    }
+
+    /* Hexagonal / Angled Nameplate matching poster aesthetic */
+    .mentor-nameplate {
+      background: linear-gradient(180deg, #191C22 0%, #0F1115 100%);
+      border: 2px solid #F5B81D;
+      box-shadow: 0 0 24px rgba(245, 184, 29, 0.22), inset 0 0 12px rgba(245, 184, 29, 0.12);
+      clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+    }
+
+    /* Subtle radial ambient lighting matching poster backdrop */
+    .ambient-gold-bg {
+      background-image: radial-gradient(circle at 75% 25%, rgba(212, 155, 26, 0.12) 0%, transparent 55%),
+                        radial-gradient(circle at 20% 80%, rgba(245, 184, 29, 0.06) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandGold selection:text-brandBlack">
+
+  <!-- ===================================================================== -->
+  <!-- EDITABLE SITE CONFIGURATION: UPDATE YOUR LINKS, PHOTO & TEXT HERE     -->
+  <!-- ===================================================================== -->
+  <script>
+    const DEFAULT_SITE_CONFIG = {
+      // 1. Mentor Portrait File (Keep sibpic.jpeg in the same folder when deploying)
+      mentorPhotoUrl: "sibpic.jpeg",
+
+      // 2. WhatsApp Business Number (with country code 91, no '+' or spaces)
+      WHATSAPP_NUMBER: "916289054959",
+
+      // 3. Course Fees (Editable anytime)
+      nism8Fee: "₹1,999/-",
+      nism15Fee: "₹2,999/-",
+
+      // 4. Razorpay Payment Links (Live Checkout URLs)
+      nism8RazorpayUrl: "https://rzp.io/rzp/5ujIJfNL",
+      nism15RazorpayUrl: "https://rzp.io/rzp/9TFgFgO",
+
+      // 5. Free Mock Test Links (Live Mock Test URLs)
+      nism8FreeMockUrl: "https://sibashish.s.gy/J26rn3",
+      nism15FreeMockUrl: "https://sibashish.s.gy/J26rn3",
+
+      // 6. Custom Highlight / Batch Announcement Note (Edit text anytime)
+      showCustomNote: true,
+      customNoteBadge: "UPCOMING BATCH & IMPORTANT UPDATE",
+      customNoteTitle: "Limited Seats per Batch for Personal Doubt-Clearing",
+      customNoteBody: "Next structured batch starts soon. Reserve your seat early or message directly on WhatsApp for batch timings, study schedule, and instant mock test access."
+    };
+
+    // Load saved browser overrides if tested via Quick Edit Settings, else use defaults
+    let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
+    try {
+      const saved = localStorage.getItem("nism_landing_config_v1");
+      if (saved) {
+        SITE_CONFIG = { ...DEFAULT_SITE_CONFIG, ...JSON.parse(saved) };
+      }
+    } catch (e) {
+      SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
+    }
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-brandBlack/90 backdrop-blur-md border-b border-brandGold/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg gold-gradient-bg text-brandBlack font-display font-extrabold text-sm flex items-center justify-center shadow">
+          SA
+        </span>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-brandGold uppercase">
+          SIBASHISH ACHARYA
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-gray-300">
+        <a href="#programs" class="hover:text-brandGold transition-colors">Programs</a>
+        <a href="#free-mock-test" class="hover:text-brandGold transition-colors">Free Mock Test</a>
+        <a href="#careers" class="hover:text-brandGold transition-colors">Career Roles</a>
+        <a href="#mentor" class="hover:text-brandGold transition-colors">Mentor</a>
+      </nav>
+
+      <a id="nav-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+         class="bg-brandWhatsApp hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg flex items-center gap-2 shadow transition-colors">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (WITH GOLD-FRAMED MENTOR PORTRAIT & HEX NAMEPLATE)    -->
+  <!-- ===================================================================== -->
+  <section class="ambient-gold-bg relative pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-brandGold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy, Roadmap Stats & CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Serious Learners Tag -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandSurface border border-brandGold/40 text-brandGold text-xs sm:text-sm font-bold tracking-wide uppercase mb-5">
+            <i class="fa-solid fa-shield-halved text-xs"></i>
+            <span>Designed Only for Serious Learners</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl xl:text-[54px] leading-[1.12] tracking-tight text-white uppercase">
+            UNLOCK A REWARDING
+            <span class="block text-brandGold mt-1 sm:mt-2">CAREER IN THE STOCK MARKET.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="mt-5 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Structured, exam-focused training programs for <strong class="text-white">NISM-VIII (Equity Derivatives)</strong> and <strong class="text-white">NISM-XV (Research Analyst)</strong> — built with clear roadmaps, sequential classes, and real-exam mock simulations.
+          </p>
+
+          <!-- Dual Hero CTAs -->
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+            <a href="#programs"
+               class="gold-gradient-bg text-brandBlack font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg shadow-amber-500/15 flex items-center justify-center gap-2.5 transition-transform active:scale-[0.99]">
+              <span>Explore Programs</span>
+              <i class="fa-solid fa-arrow-down text-sm"></i>
+            </a>
+
+            <a id="hero-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="bg-brandWhatsApp hover:bg-green-500 text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg shadow-green-950/60 flex items-center justify-center gap-2.5 transition-transform active:scale-[0.99]">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Get Batch Details on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Quick Program Pillars -->
+          <div class="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+            <div class="bg-brandSurface/90 border border-brandGold/25 rounded-xl p-3.5">
+              <p class="text-brandGold font-display font-extrabold text-xl sm:text-2xl">90%+</p>
+              <p class="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">Target Exam Score</p>
+            </div>
+            <div class="bg-brandSurface/90 border border-brandGold/25 rounded-xl p-3.5">
+              <p class="text-brandGold font-display font-extrabold text-xl sm:text-2xl">52 &amp; 64</p>
+              <p class="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">Day Study Roadmaps</p>
+            </div>
+            <div class="bg-brandSurface/90 border border-brandGold/25 rounded-xl p-3.5">
+              <p class="text-brandGold font-display font-extrabold text-xl sm:text-2xl">25</p>
+              <p class="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">Live Doubt Classes</p>
+            </div>
+            <div class="bg-brandSurface/90 border border-brandGold/25 rounded-xl p-3.5">
+              <p class="text-brandGold font-display font-extrabold text-xl sm:text-2xl">35</p>
+              <p class="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">Chapter &amp; Full Mocks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Gold-Framed Mentor Portrait Card + Hexagonal Nameplate -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+            <!-- Ambient Gold Aura behind frame -->
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-b from-brandGold/30 via-brandGold/10 to-transparent blur-xl pointer-events-none"></div>
+
+            <!-- Portrait Container -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-brandGold bg-brandSurface shadow-2xl">
+              <div class="aspect-[4/4.3] w-full overflow-hidden bg-brandSurfaceLight relative">
+                <img
+                  id="hero-mentor-img"
+                  src="sibpic.jpeg"
+                  alt="Sibashish Acharya"
+                  style="object-fit: cover; object-position: top center;"
+                  class="w-full h-full block transition-transform duration-500 hover:scale-[1.02]"
+                  onerror="handlePhotoLoadError('hero')"
+                />
+                <!-- Interactive Preview Fallback if sibpic.jpeg isn't in sandbox -->
+                <div id="hero-photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-brandSurfaceLight via-brandSurface to-brandBlack">
+                  <div class="w-16 h-16 rounded-full border-2 border-brandGold/60 bg-brandGold/10 text-brandGold flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <p class="font-display font-extrabold text-sm sm:text-base text-white uppercase tracking-wide">
+                    Preview Mentor Portrait
+                  </p>
+                  <p class="text-xs text-gray-400 mt-1.5 max-w-[230px] leading-relaxed">
+                    Select <code class="text-brandGold">sibpic.jpeg</code> from your device to preview it live right here.
+                  </p>
+                  <button type="button" onclick="triggerPhotoPicker()"
+                          class="mt-4 gold-gradient-bg text-brandBlack font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 cursor-pointer transition-transform active:scale-95">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Upload Photo (sibpic.jpeg)</span>
+                  </button>
+                </div>
+              </div>
+              <!-- Subtle bottom gradient blend into nameplate -->
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brandBlack via-brandBlack/60 to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Overlapping Hexagonal Gold Nameplate (Strictly NO subtitle beneath name) -->
+            <div class="relative -mt-7 z-10 flex justify-center px-3">
+              <div class="mentor-nameplate px-6 sm:px-8 py-3 text-center shadow-2xl">
+                <span class="font-display font-extrabold text-base sm:text-xl tracking-wider text-brandGold uppercase whitespace-nowrap">
+                  SIBASHISH ACHARYA
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden File Input for Live Photo Preview & Export -->
+  <input type="file" id="mentor-photo-file-input" accept="image/*" class="hidden" onchange="handleMentorPhotoSelected(event)" />
+
+  <!-- ===================================================================== -->
+  <!-- 3. STRUCTURED TRAINING PROGRAMS (SIDE-BY-SIDE COMPARISON CARDS)       -->
+  <!-- ===================================================================== -->
+  <section id="programs" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <span class="text-brandGold font-bold text-xs sm:text-sm tracking-widest uppercase">Get Certified</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white uppercase mt-2">
+          Structured Training <span class="text-brandGold">Programs</span>
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base mt-3">
+          Choose your certification track below. Both programs follow a disciplined day-by-day plan with live doubt resolution.
+        </p>
+      </div>
+
+      <!-- Two Program Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8 items-stretch">
+
+        <!-- CARD 1: NISM-VIII (Equity Derivatives) -->
+        <div class="gold-border-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <!-- Top Badge & Course Code -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="gold-gradient-bg text-brandBlack font-display font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-lg tracking-wide">
+                NISM-VIII
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brandGold bg-brandGold/10 border border-brandGold/30 px-3 py-1 rounded-full">
+                52-Day Roadmap
+              </span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+              Equity Derivatives
+            </h3>
+            <p class="text-brandGold font-semibold text-sm sm:text-base mt-1">
+              Structured Training Program — Score 90%+ in the Real Exam
+            </p>
+            <p class="text-xs text-gray-400 italic mt-1">
+              *This program is designed Only for Serious Learners
+            </p>
+
+            <div class="gold-glow-line my-6"></div>
+
+            <!-- Program Features -->
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3.5">Program Features</p>
+            <ul class="space-y-3 text-sm sm:text-base text-gray-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">10 Comprehensive Chapters</strong> covering complete NISM-VIII syllabus</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">32 Sequential Recorded Videos</strong> for step-by-step concept clarity</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">10 Live Doubt-Clearing Classes</strong> directly with your mentor</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">10 Chapter-wise Mock Tests</strong> to master every topic</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">5 Full-Length Mock Tests</strong> simulating real exam conditions</span>
+              </li>
+            </ul>
+
+            <!-- Mentor Promise Callout -->
+            <div class="mt-6 bg-brandBlack/70 border-l-4 border-brandGold rounded-r-xl p-3.5">
+              <p class="text-sm font-semibold text-brandGold italic">
+                “I will stand beside you in every step.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Fee & CTAs -->
+          <div class="mt-8 pt-6 border-t border-gray-800">
+            <div class="flex items-baseline justify-between mb-5">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-gray-400 block">Complete Course Fee</span>
+                <span id="nism8-fee-display" class="font-display font-extrabold text-3xl sm:text-4xl text-white">₹1,999/-</span>
+              </div>
+              <span class="text-xs font-semibold text-brandGold bg-brandGold/10 px-3 py-1 rounded-md border border-brandGold/25">
+                All-Inclusive Access
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="handleRazorpayEnroll('NISM8')"
+                      class="flex-1 gold-gradient-bg text-brandBlack font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10 cursor-pointer transition-transform active:scale-[0.99]">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="nism8-enroll-btn-text">Enroll Now — ₹1,999</span>
+              </button>
+
+              <a id="nism8-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="bg-brandWhatsApp hover:bg-green-500 text-white font-bold text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Batch Details</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: NISM-XV (Research Analyst) -->
+        <div class="gold-border-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <!-- Top Badge & Course Code -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="gold-gradient-bg text-brandBlack font-display font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-lg tracking-wide">
+                NISM-XV
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider text-brandGold bg-brandGold/10 border border-brandGold/30 px-3 py-1 rounded-full">
+                64-Day Roadmap
+              </span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+              Research Analyst
+            </h3>
+            <p class="text-brandGold font-semibold text-sm sm:text-base mt-1">
+              Structured Training Program — Score 90%+ in the Real Exam
+            </p>
+            <p class="text-xs text-gray-400 italic mt-1">
+              *This program is designed Only for Serious Learners
+            </p>
+
+            <div class="gold-glow-line my-6"></div>
+
+            <!-- Program Features -->
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3.5">Program Features</p>
+            <ul class="space-y-3 text-sm sm:text-base text-gray-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">15 Comprehensive Chapters</strong> covering complete NISM-XV syllabus</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">45 Sequential Recorded Videos</strong> for deep analytical mastery</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">15 Live Doubt-Clearing Classes</strong> directly with your mentor</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">15 Chapter-wise Mock Tests</strong> to master every module</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-brandGold mt-1"></i>
+                <span><strong class="text-white">5 Full-Length Mock Tests</strong> simulating real exam conditions</span>
+              </li>
+            </ul>
+
+            <!-- Mentor Promise Callout -->
+            <div class="mt-6 bg-brandBlack/70 border-l-4 border-brandGold rounded-r-xl p-3.5">
+              <p class="text-sm font-semibold text-brandGold italic">
+                “I will stand beside you in every step.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Fee & CTAs -->
+          <div class="mt-8 pt-6 border-t border-gray-800">
+            <div class="flex items-baseline justify-between mb-5">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-gray-400 block">Complete Course Fee</span>
+                <span id="nism15-fee-display" class="font-display font-extrabold text-3xl sm:text-4xl text-white">₹2,999/-</span>
+              </div>
+              <span class="text-xs font-semibold text-brandGold bg-brandGold/10 px-3 py-1 rounded-md border border-brandGold/25">
+                All-Inclusive Access
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="handleRazorpayEnroll('NISM15')"
+                      class="flex-1 gold-gradient-bg text-brandBlack font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10 cursor-pointer transition-transform active:scale-[0.99]">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="nism15-enroll-btn-text">Enroll Now — ₹2,999</span>
+              </button>
+
+              <a id="nism15-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="bg-brandWhatsApp hover:bg-green-500 text-white font-bold text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Batch Details</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DEDICATED SPOTLIGHT SECTION: FREE MOCK TEST ZONE                   -->
+  <!-- ===================================================================== -->
+  <section id="free-mock-test" class="py-14 sm:py-20 bg-brandSurface/70 border-y border-brandGold/25">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="gold-border-card rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandWhatsApp/15 border border-brandWhatsApp/40 text-brandWhatsAppBright text-xs font-extrabold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-stopwatch"></i>
+              <span>Free Practice Zone</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white uppercase leading-tight">
+              Attempt a <span class="text-brandGold">Free Mock Test</span> Before You Enroll
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+              Experience our real-exam question pattern, negative-marking simulation, and detailed performance feedback at zero cost.
+            </p>
+            <div class="mt-4">
+              <a id="mock-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brandWhatsAppBright hover:underline">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Or request instant mock test access directly on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0 lg:w-72">
+            <button type="button" onclick="handleFreeMockTest('NISM8')"
+                    class="w-full gold-gradient-bg text-brandBlack font-extrabold text-sm py-4 px-5 rounded-xl flex items-center justify-center gap-2.5 shadow-lg cursor-pointer transition-transform active:scale-[0.99]">
+              <i class="fa-solid fa-play"></i>
+              <span>Free NISM-VIII Mock Test</span>
+            </button>
+
+            <button type="button" onclick="handleFreeMockTest('NISM15')"
+                    class="w-full bg-brandBlack hover:bg-brandSurfaceLight border-2 border-brandGold text-brandGold font-extrabold text-sm py-4 px-5 rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-colors">
+              <i class="fa-solid fa-play"></i>
+              <span>Free NISM-XV Mock Test</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. TOP CAREER ROLES AFTER NISM CERTIFICATION                          -->
+  <!-- ===================================================================== -->
+  <section id="careers" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+        <span class="text-brandGold font-bold text-xs sm:text-sm tracking-widest uppercase">Career Opportunities</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white uppercase mt-2">
+          Top Career Roles After <span class="text-brandGold">NISM Certification</span>
+        </h2>
+      </div>
+
+      <!-- Mobile Switcher Tabs -->
+      <div class="flex md:hidden items-center justify-center gap-3 mb-6">
+        <button type="button" id="tab-btn-nism8" onclick="switchCareerTab('nism8')"
+                class="gold-gradient-bg text-brandBlack font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer">
+          NISM-VIII Roles
+        </button>
+        <button type="button" id="tab-btn-nism15" onclick="switchCareerTab('nism15')"
+                class="bg-brandSurface border border-brandGold/40 text-gray-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer">
+          NISM-XV Roles
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
+        <!-- NISM-VIII Career Roles -->
+        <div id="career-panel-nism8" class="gold-border-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="gold-gradient-bg text-brandBlack font-display font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-md">
+                NISM SERIES VIII
+              </span>
+              <span class="text-xs text-gray-400 font-semibold uppercase">Equity Derivatives</span>
+            </div>
+            <ol class="space-y-3 text-sm sm:text-base font-semibold text-gray-100">
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                <span>EQUITY DERIVATIVES TRADER</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                <span>DERIVATIVES ANALYST / DEALER</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                <span>RISK MANAGER &amp; PORTFOLIO HEDGER</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+                <span>PROPRIETARY &amp; INSTITUTIONAL DESK TRADER</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">5</span>
+                <span>OPTIONS &amp; DERIVATIVES STRATEGIST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">6</span>
+                <span>CLEARING, SETTLEMENT &amp; OPERATIONS</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">7</span>
+                <span>DERIVATIVES RELATIONSHIP MANAGER</span>
+              </li>
+            </ol>
+          </div>
+          <p class="mt-6 pt-4 border-t border-gray-800 text-sm font-bold text-brandGold italic text-center">
+            “This program is built to make you truly job-ready.”
+          </p>
+        </div>
+
+        <!-- NISM-XV Career Roles -->
+        <div id="career-panel-nism15" class="gold-border-card rounded-2xl p-6 sm:p-8 hidden md:flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="gold-gradient-bg text-brandBlack font-display font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-md">
+                NISM SERIES XV
+              </span>
+              <span class="text-xs text-gray-400 font-semibold uppercase">Research Analyst</span>
+            </div>
+            <ol class="space-y-3 text-sm sm:text-base font-semibold text-gray-100">
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                <span>EQUITY RESEARCH ANALYST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                <span>INSTITUTIONAL &amp; RETAIL RESEARCH ASSOCIATE</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                <span>SECTOR / INDUSTRY SPECIALIST ANALYST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+                <span>PORTFOLIO &amp; WEALTH MANAGEMENT ANALYST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">5</span>
+                <span>SEBI REGISTERED RESEARCH ANALYST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">6</span>
+                <span>CORPORATE FINANCE &amp; VALUATION ANALYST</span>
+              </li>
+              <li class="flex items-center gap-3 bg-brandBlack/60 border border-gray-800 rounded-xl px-4 py-3">
+                <span class="w-6 h-6 rounded-md bg-brandGold text-brandBlack font-display font-extrabold text-xs flex items-center justify-center shrink-0">7</span>
+                <span>FINANCIAL CONTENT &amp; MARKET STRATEGIST</span>
+              </li>
+            </ol>
+          </div>
+          <p class="mt-6 pt-4 border-t border-gray-800 text-sm font-bold text-brandGold italic text-center">
+            “This program is built to make you truly research and job-ready.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. RESERVED CUSTOM ANNOUNCEMENT / BATCH UPDATE SLOT                   -->
+  <!-- ===================================================================== -->
+  <section id="custom-announcement-section" class="pb-14 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl bg-gradient-to-r from-brandSurface via-brandSurfaceLight to-brandSurface border border-brandGold/40 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span id="custom-note-badge" class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brandBlack bg-brandGold px-3 py-1 rounded-md mb-3">
+            UPCOMING BATCH &amp; IMPORTANT UPDATE
+          </span>
+          <h3 id="custom-note-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">
+            Limited Seats per Batch for Personal Doubt-Clearing
+          </h3>
+          <p id="custom-note-body" class="text-gray-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            Next structured batch starts soon. Reserve your seat early or message directly on WhatsApp for batch timings, study schedule, and instant mock test access.
+          </p>
+        </div>
+        <a id="custom-note-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 bg-brandWhatsApp hover:bg-green-500 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl flex items-center gap-2 shadow-lg transition-colors">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Ask Batch Timings</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. KNOW YOUR MENTOR SECTION (WITH PORTRAIT & CREDENTIALS)             -->
+  <!-- ===================================================================== -->
+  <section id="mentor" class="py-14 sm:py-20 border-t border-brandGold/20 ambient-gold-bg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="gold-border-card rounded-2xl p-6 sm:p-10">
+        <div class="text-center mb-8 sm:mb-10">
+          <span class="text-brandGold font-bold text-xs sm:text-sm tracking-widest uppercase">Guidance &amp; Background</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white uppercase mt-1.5">
+            Know Your <span class="text-brandGold">Mentor</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Left: Mentor Portrait & Hexagonal Nameplate -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[270px] sm:max-w-[290px]">
+              <div class="rounded-2xl overflow-hidden border-2 border-brandGold bg-brandBlack shadow-xl">
+                <div class="aspect-[4/4.3] w-full overflow-hidden relative bg-brandSurfaceLight">
+                  <img
+                    id="mentor-section-img"
+                    src="sibpic.jpeg"
+                    alt="Sibashish Acharya"
+                    style="object-fit: cover; object-position: top center;"
+                    class="w-full h-full block"
+                    onerror="handlePhotoLoadError('mentor')"
+                  />
+                  <!-- Interactive Preview Fallback if sibpic.jpeg isn't in sandbox -->
+                  <div id="mentor-photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-brandSurfaceLight via-brandSurface to-brandBlack">
+                    <div class="w-14 h-14 rounded-full border-2 border-brandGold/60 bg-brandGold/10 text-brandGold flex items-center justify-center text-xl mb-2.5">
+                      <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <p class="font-display font-extrabold text-xs sm:text-sm text-white uppercase">
+                      Select sibpic.jpeg
+                    </p>
+                    <button type="button" onclick="triggerPhotoPicker()"
+                            class="mt-3 gold-gradient-bg text-brandBlack font-extrabold text-xs px-3.5 py-2 rounded-lg shadow flex items-center gap-1.5 cursor-pointer">
+                      <i class="fa-solid fa-camera"></i>
+                      <span>Upload Photo</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Hexagonal Nameplate: Strictly NO subtitle beneath name -->
+              <div class="relative -mt-6 z-10 flex justify-center px-2">
+                <div class="mentor-nameplate px-6 py-2.5 text-center shadow-xl">
+                  <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-brandGold uppercase whitespace-nowrap">
+                    SIBASHISH ACHARYA
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Academic & Research Credentials -->
+          <div class="md:col-span-7 flex flex-col justify-center space-y-4">
+            <div class="bg-brandBlack/80 border border-brandGold/30 rounded-xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient-bg text-brandBlack flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-base sm:text-lg">N.I.T Rourkela Alumnus</p>
+                <p class="text-xs sm:text-sm text-gray-400">Strong quantitative &amp; analytical foundation</p>
+              </div>
+            </div>
+
+            <div class="bg-brandBlack/80 border border-brandGold/30 rounded-xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient-bg text-brandBlack flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-earth-europe"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-base sm:text-lg">Studied Business and Finance in Italy &amp; Spain (6 Years)</p>
+                <p class="text-xs sm:text-sm text-gray-400">International financial markets &amp; valuation exposure</p>
+              </div>
+            </div>
+
+            <div class="bg-brandBlack/80 border border-brandGold/30 rounded-xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient-bg text-brandBlack flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-base sm:text-lg">Quant AI Modeling Researcher</p>
+                <p class="text-xs sm:text-sm text-gray-400">Data-driven derivatives &amp; equity research methodologies</p>
+              </div>
+            </div>
+
+            <!-- Personal Commitment Quote -->
+            <div class="pt-2">
+              <div class="bg-brandBlack/70 border-l-4 border-brandGold rounded-r-xl px-5 py-4">
+                <p class="text-base sm:text-lg font-bold text-brandGold italic">
+                  “I will stand beside you in every step.”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. BOTTOM CONVERSION BANNER (POSTER FOOTER STYLE)                     -->
+  <!-- ===================================================================== -->
+  <section class="py-12 sm:py-16 bg-brandBlack border-t border-brandGold/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl bg-brandSurface border-2 border-brandGold p-6 sm:p-10 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight uppercase">
+            GET <span class="bg-brandGold text-brandBlack px-2.5 py-0.5 rounded">BATCH DETAILS</span>
+            <span class="block mt-2">&amp; <span class="bg-brandWhatsApp text-white px-2.5 py-0.5 rounded">MOCK TEST ACCESS</span></span>
+            <span class="block mt-2">ON WHATSAPP</span>
+          </h2>
+          <p class="text-gray-300 text-sm mt-3">
+            Direct WhatsApp Business Support: <strong class="text-white">+91 6289054959</strong>
+          </p>
+        </div>
+
+        <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 bg-brandWhatsApp hover:bg-green-500 text-white font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center gap-3 shadow-xl shadow-green-950/60 transition-transform active:scale-[0.99]">
+          <i class="fa-brands fa-whatsapp text-3xl"></i>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Minimal Footer Copyright + Subtle Quick Edit Trigger -->
+      <footer class="mt-10 pt-6 border-t border-gray-900 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© <span id="current-year"></span> SIBASHISH ACHARYA. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span>NISM-VIII (Equity Derivatives) &amp; NISM-XV (Research Analyst) Training</span>
+          <button type="button" onclick="openSettingsDrawer()"
+                  title="Quick Edit Links & Announcements"
+                  class="inline-flex items-center gap-1.5 text-gray-400 hover:text-brandGold bg-brandSurface border border-gray-800 hover:border-brandGold/50 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">
+            <i class="fa-solid fa-gear"></i>
+            <span>Edit Links</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING WHATSAPP BUSINESS ICON (BOTTOM-RIGHT)                        -->
+  <!-- ===================================================================== -->
+  <a id="floating-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp Business"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl bg-brandWhatsAppBright hover:bg-green-400 text-white shadow-2xl shadow-black/80 flex items-center justify-center text-3xl transition-transform hover:scale-105 active:scale-95">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- FALLBACK ACTION MODAL (WHEN RAZORPAY OR MOCK LINK IS NOT SET YET)    -->
+  <!-- ===================================================================== -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brandSurface border-2 border-brandGold rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-xl gold-gradient-bg text-brandBlack mx-auto flex items-center justify-center text-xl mb-4">
+        <i id="modal-icon" class="fa-solid fa-bolt"></i>
+      </div>
+      <h3 id="modal-title" class="font-display font-extrabold text-xl text-white">Action Required</h3>
+      <p id="modal-message" class="text-sm text-gray-300 mt-2.5 leading-relaxed"></p>
+      <div class="mt-6 flex flex-col gap-2.5">
+        <a id="modal-whatsapp-cta" href="#" target="_blank" rel="noopener noreferrer"
+           class="w-full bg-brandWhatsApp hover:bg-green-500 text-white font-extrabold text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span id="modal-whatsapp-label">Continue on WhatsApp</span>
+        </a>
+        <button type="button" onclick="closeActionModal()"
+                class="w-full bg-brandBlack hover:bg-gray-900 text-gray-400 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LIVE QUICK EDIT SETTINGS DRAWER (FOR BROWSER PREVIEW & TESTING)       -->
+  <!-- ===================================================================== -->
+  <div id="settings-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/80 backdrop-blur-sm">
+    <div class="bg-brandSurface border-l-2 border-brandGold w-full max-w-md h-full overflow-y-auto p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-gray-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg gold-gradient-bg text-brandBlack flex items-center justify-center">
+              <i class="fa-solid fa-sliders"></i>
+            </span>
+            <div>
+              <h3 class="font-display font-extrabold text-base text-white uppercase">Quick Edit Settings</h3>
+              <p class="text-[11px] text-gray-400">Test links &amp; text live in your browser</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeSettingsDrawer()"
+                  class="w-8 h-8 rounded-lg bg-brandBlack text-gray-400 hover:text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="settings-form" onsubmit="saveSettingsFromDrawer(event)" class="mt-5 space-y-4 text-left">
+          <!-- Mentor Portrait Upload / Reset in Drawer -->
+          <div class="bg-brandBlack border border-brandGold/30 rounded-xl p-3.5">
+            <label class="block text-xs font-bold uppercase text-brandGold mb-2">Mentor Portrait (sibpic.jpeg)</label>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="triggerPhotoPicker()"
+                      class="flex-1 bg-brandSurfaceLight hover:bg-gray-800 border border-brandGold/40 text-white font-bold text-xs py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-image text-brandGold"></i>
+                <span>Choose sibpic.jpeg</span>
+              </button>
+              <button type="button" onclick="clearUploadedPhoto()"
+                      class="bg-brandSurfaceLight hover:bg-gray-800 border border-gray-700 text-gray-300 font-semibold text-xs py-2.5 px-3 rounded-lg cursor-pointer">
+                Use File Path
+              </button>
+            </div>
+            <p id="photo-status-text" class="text-[11px] text-gray-400 mt-1.5">
+              Default: <code class="text-brandGold">sibpic.jpeg</code>
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">WhatsApp Business Number (with 91)</label>
+            <input type="text" id="cfg-whatsapp" class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-brandGold mb-1">NISM-VIII Fee</label>
+              <input type="text" id="cfg-nism8-fee" class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-brandGold mb-1">NISM-XV Fee</label>
+              <input type="text" id="cfg-nism15-fee" class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">NISM-VIII Razorpay Link</label>
+            <input type="url" id="cfg-nism8-rzp" placeholder="https://rzp.io/l/..." class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">NISM-XV Razorpay Link</label>
+            <input type="url" id="cfg-nism15-rzp" placeholder="https://rzp.io/l/..." class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">Free NISM-VIII Mock Test Link</label>
+            <input type="url" id="cfg-nism8-mock" placeholder="https://..." class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">Free NISM-XV Mock Test Link</label>
+            <input type="url" id="cfg-nism15-mock" placeholder="https://..." class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">Announcement Heading</label>
+            <input type="text" id="cfg-note-title" class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-brandGold mb-1">Announcement Description</label>
+            <textarea id="cfg-note-body" rows="3" class="w-full bg-brandBlack border border-gray-700 focus:border-brandGold rounded-lg px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col gap-2.5">
+            <button type="submit"
+                    class="w-full gold-gradient-bg text-brandBlack font-extrabold text-sm py-3 rounded-xl shadow-lg cursor-pointer">
+              Save &amp; Preview Live
+            </button>
+            <button type="button" onclick="exportUpdatedHtmlFile()"
+                    class="w-full bg-brandBlack hover:bg-gray-900 border border-brandGold/50 text-brandGold font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+              <i class="fa-solid fa-download mr-1.5"></i> Export Ready-to-Deploy index.html
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="pt-4 mt-6 border-t border-gray-800">
+        <button type="button" onclick="resetSettingsToDefault()"
+                class="w-full text-xs text-gray-400 hover:text-white py-2 cursor-pointer">
+          Reset to Default Code Values
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN INTERACTIVE SCRIPT                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    let sessionUploadedPhotoDataUrl = "";
+    try {
+      sessionUploadedPhotoDataUrl = localStorage.getItem("nism_mentor_photo_dataurl") || "";
+    } catch (e) {
+      sessionUploadedPhotoDataUrl = "";
+    }
+
+    // Build clean wa.me link with pre-filled message for 916289054959
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = String(SITE_CONFIG.WHATSAPP_NUMBER || "916289054959").replace(/\D/g, "");
+      const formattedNumber = cleanNumber.length === 10 ? `91${cleanNumber}` : cleanNumber;
+      return `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Handle photo fallback when sibpic.jpeg isn't present in preview sandbox
+    function handlePhotoLoadError(slot) {
+      const imgId = slot === "hero" ? "hero-mentor-img" : "mentor-section-img";
+      const fbId = slot === "hero" ? "hero-photo-fallback" : "mentor-photo-fallback";
+      const imgEl = document.getElementById(imgId);
+      const fbEl = document.getElementById(fbId);
+      if (imgEl) imgEl.classList.add("hidden");
+      if (fbEl) {
+        fbEl.classList.remove("hidden");
+        fbEl.classList.add("flex");
+      }
+    }
+
+    function setMentorPhotoPreview(srcUrl, isUploaded) {
+      const pairs = [
+        { img: "hero-mentor-img", fb: "hero-photo-fallback" },
+        { img: "mentor-section-img", fb: "mentor-photo-fallback" }
+      ];
+      pairs.forEach(({ img, fb }) => {
+        const imgEl = document.getElementById(img);
+        const fbEl = document.getElementById(fb);
+        if (fbEl) {
+          fbEl.classList.add("hidden");
+          fbEl.classList.remove("flex");
+        }
+        if (imgEl) {
+          imgEl.classList.remove("hidden");
+          imgEl.src = srcUrl;
+        }
+      });
+
+      const statusEl = document.getElementById("photo-status-text");
+      if (statusEl) {
+        statusEl.innerHTML = isUploaded
+          ? '<span class="text-brandWhatsAppBright font-semibold">Custom photo loaded in preview!</span>'
+          : 'Default: <code class="text-brandGold">sibpic.jpeg</code>';
+      }
+    }
+
+    function triggerPhotoPicker() {
+      const input = document.getElementById("mentor-photo-file-input");
+      if (input) input.click();
+    }
+
+    function handleMentorPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        sessionUploadedPhotoDataUrl = dataUrl;
+        try {
+          localStorage.setItem("nism_mentor_photo_dataurl", dataUrl);
+        } catch (err) {}
+        setMentorPhotoPreview(dataUrl, true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedPhoto() {
+      sessionUploadedPhotoDataUrl = "";
+      try {
+        localStorage.removeItem("nism_mentor_photo_dataurl");
+      } catch (e) {}
+      setMentorPhotoPreview(SITE_CONFIG.mentorPhotoUrl || "sibpic.jpeg", false);
+    }
+
+    // Export standalone HTML with saved links/text
+    function exportUpdatedHtmlFile() {
+      const activePhoto = sessionUploadedPhotoDataUrl || SITE_CONFIG.mentorPhotoUrl || "sibpic.jpeg";
+      const updatedConfig = {
+        ...SITE_CONFIG,
+        mentorPhotoUrl: activePhoto
+      };
+
+      let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const configBlockRegex = /const DEFAULT_SITE_CONFIG = \{[\s\S]*?\};/;
+      const replacementBlock = `const DEFAULT_SITE_CONFIG = ${JSON.stringify(updatedConfig, null, 6)};`;
+
+      if (configBlockRegex.test(htmlSource)) {
+        htmlSource = htmlSource.replace(configBlockRegex, replacementBlock);
+      }
+
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Apply all SITE_CONFIG values across the DOM safely
+    function applySiteConfig() {
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      };
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText("current-year", new Date().getFullYear());
+
+      // Apply Mentor Portrait URL
+      const activePhotoSrc = sessionUploadedPhotoDataUrl || SITE_CONFIG.mentorPhotoUrl || "sibpic.jpeg";
+      setMentorPhotoPreview(activePhotoSrc, Boolean(sessionUploadedPhotoDataUrl));
+
+      // Apply Fees
+      setText("nism8-fee-display", SITE_CONFIG.nism8Fee);
+      setText("nism15-fee-display", SITE_CONFIG.nism15Fee);
+      setText("nism8-enroll-btn-text", `Enroll Now — ${SITE_CONFIG.nism8Fee.replace("/-", "")}`);
+      setText("nism15-enroll-btn-text", `Enroll Now — ${SITE_CONFIG.nism15Fee.replace("/-", "")}`);
+
+      // Wire up EVERY WhatsApp button on the website with 916289054959
+      const generalMsg = "Hi Sibashish, I want batch details for the NISM training program.";
+      const nism8Msg = `Hi Sibashish, I am interested in the NISM-VIII (Equity Derivatives) 52-Day Structured Training Program (${SITE_CONFIG.nism8Fee}). Please share batch details.`;
+      const nism15Msg = `Hi Sibashish, I am interested in the NISM-XV (Research Analyst) 64-Day Structured Training Program (${SITE_CONFIG.nism15Fee}). Please share batch details.`;
+      const mockMsg = "Hi Sibashish, please share the Free NISM Mock Test link.";
+
+      setHref("nav-whatsapp-btn", buildWhatsAppUrl(generalMsg));
+      setHref("hero-whatsapp-btn", buildWhatsAppUrl(generalMsg));
+      setHref("nism8-whatsapp-btn", buildWhatsAppUrl(nism8Msg));
+      setHref("nism15-whatsapp-btn", buildWhatsAppUrl(nism15Msg));
+      setHref("mock-whatsapp-link", buildWhatsAppUrl(mockMsg));
+      setHref("custom-note-whatsapp", buildWhatsAppUrl(generalMsg));
+      setHref("footer-whatsapp-btn", buildWhatsAppUrl(generalMsg));
+      setHref("floating-whatsapp-btn", buildWhatsAppUrl(generalMsg));
+
+      // Apply Custom Announcement Slot from SITE_CONFIG
+      const announcementSection = document.getElementById("custom-announcement-section");
+      if (announcementSection) {
+        if (!SITE_CONFIG.showCustomNote) {
+          announcementSection.style.display = "none";
+        } else {
+          announcementSection.style.display = "block";
+          setText("custom-note-badge", SITE_CONFIG.customNoteBadge);
+          setText("custom-note-title", SITE_CONFIG.customNoteTitle);
+          setText("custom-note-body", SITE_CONFIG.customNoteBody);
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", applySiteConfig);
+
+    // Handle Razorpay Enroll Buttons
+    function handleRazorpayEnroll(courseCode) {
+      if (courseCode === "NISM8") {
+        if (SITE_CONFIG.nism8RazorpayUrl && SITE_CONFIG.nism8RazorpayUrl.trim() !== "") {
+          window.open(SITE_CONFIG.nism8RazorpayUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        openActionModal(
+          `Enroll in NISM-VIII (${SITE_CONFIG.nism8Fee})`,
+          "Our automated Razorpay checkout link is being finalized. Tap below to get the instant payment link and batch onboarding details directly on WhatsApp.",
+          "Get NISM-VIII Payment Link on WhatsApp",
+          `Hi Sibashish, I want to enroll in NISM-VIII (Equity Derivatives) for ${SITE_CONFIG.nism8Fee}. Please send the Razorpay payment link.`,
+          "fa-bolt"
+        );
+      } else if (courseCode === "NISM15") {
+        if (SITE_CONFIG.nism15RazorpayUrl && SITE_CONFIG.nism15RazorpayUrl.trim() !== "") {
+          window.open(SITE_CONFIG.nism15RazorpayUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        openActionModal(
+          `Enroll in NISM-XV (${SITE_CONFIG.nism15Fee})`,
+          "Our automated Razorpay checkout link is being finalized. Tap below to get the instant payment link and batch onboarding details directly on WhatsApp.",
+          "Get NISM-XV Payment Link on WhatsApp",
+          `Hi Sibashish, I want to enroll in NISM-XV (Research Analyst) for ${SITE_CONFIG.nism15Fee}. Please send the Razorpay payment link.`,
+          "fa-bolt"
+        );
+      }
+    }
+
+    // Handle Free Mock Test Buttons
+    function handleFreeMockTest(courseCode) {
+      if (courseCode === "NISM8") {
+        if (SITE_CONFIG.nism8FreeMockUrl && SITE_CONFIG.nism8FreeMockUrl.trim() !== "") {
+          window.open(SITE_CONFIG.nism8FreeMockUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        openActionModal(
+          "Free NISM-VIII Mock Test",
+          "Tap below to receive your instant Free NISM-VIII (Equity Derivatives) Mock Test access link on WhatsApp.",
+          "Get Free NISM-VIII Mock Test",
+          "Hi Sibashish, please send me the Free NISM-VIII Mock Test link.",
+          "fa-stopwatch"
+        );
+      } else if (courseCode === "NISM15") {
+        if (SITE_CONFIG.nism15FreeMockUrl && SITE_CONFIG.nism15FreeMockUrl.trim() !== "") {
+          window.open(SITE_CONFIG.nism15FreeMockUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        openActionModal(
+          "Free NISM-XV Mock Test",
+          "Tap below to receive your instant Free NISM-XV (Research Analyst) Mock Test access link on WhatsApp.",
+          "Get Free NISM-XV Mock Test",
+          "Hi Sibashish, please send me the Free NISM-XV Mock Test link.",
+          "fa-stopwatch"
+        );
+      }
+    }
+
+    // Quick Edit Settings Drawer Controls
+    function openSettingsDrawer() {
+      document.getElementById("cfg-whatsapp").value = SITE_CONFIG.WHATSAPP_NUMBER;
+      document.getElementById("cfg-nism8-fee").value = SITE_CONFIG.nism8Fee;
+      document.getElementById("cfg-nism15-fee").value = SITE_CONFIG.nism15Fee;
+      document.getElementById("cfg-nism8-rzp").value = SITE_CONFIG.nism8RazorpayUrl;
+      document.getElementById("cfg-nism15-rzp").value = SITE_CONFIG.nism15RazorpayUrl;
+      document.getElementById("cfg-nism8-mock").value = SITE_CONFIG.nism8FreeMockUrl;
+      document.getElementById("cfg-nism15-mock").value = SITE_CONFIG.nism15FreeMockUrl;
+      document.getElementById("cfg-note-title").value = SITE_CONFIG.customNoteTitle;
+      document.getElementById("cfg-note-body").value = SITE_CONFIG.customNoteBody;
+
+      const drawer = document.getElementById("settings-drawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+    }
+
+    function closeSettingsDrawer() {
+      const drawer = document.getElementById("settings-drawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    }
+
+    function saveSettingsFromDrawer(event) {
+      event.preventDefault();
+      SITE_CONFIG.WHATSAPP_NUMBER = document.getElementById("cfg-whatsapp").value.trim() || DEFAULT_SITE_CONFIG.WHATSAPP_NUMBER;
+      SITE_CONFIG.nism8Fee = document.getElementById("cfg-nism8-fee").value.trim() || DEFAULT_SITE_CONFIG.nism8Fee;
+      SITE_CONFIG.nism15Fee = document.getElementById("cfg-nism15-fee").value.trim() || DEFAULT_SITE_CONFIG.nism15Fee;
+      SITE_CONFIG.nism8RazorpayUrl = document.getElementById("cfg-nism8-rzp").value.trim();
+      SITE_CONFIG.nism15RazorpayUrl = document.getElementById("cfg-nism15-rzp").value.trim();
+      SITE_CONFIG.nism8FreeMockUrl = document.getElementById("cfg-nism8-mock").value.trim();
+      SITE_CONFIG.nism15FreeMockUrl = document.getElementById("cfg-nism15-mock").value.trim();
+      SITE_CONFIG.customNoteTitle = document.getElementById("cfg-note-title").value.trim() || DEFAULT_SITE_CONFIG.customNoteTitle;
+      SITE_CONFIG.customNoteBody = document.getElementById("cfg-note-body").value.trim() || DEFAULT_SITE_CONFIG.customNoteBody;
+
+      try {
+        localStorage.setItem("nism_landing_config_v1", JSON.stringify(SITE_CONFIG));
+      } catch (e) {}
+
+      applySiteConfig();
+      closeSettingsDrawer();
+    }
+
+    function resetSettingsToDefault() {
+      try {
+        localStorage.removeItem("nism_landing_config_v1");
+        localStorage.removeItem("nism_mentor_photo_dataurl");
+      } catch (e) {}
+      sessionUploadedPhotoDataUrl = "";
+      SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
+      applySiteConfig();
+      closeSettingsDrawer();
+    }
+
+    // Modal Controls
+    function openActionModal(title, message, ctaLabel, waMessage, iconClass) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      document.getElementById("modal-whatsapp-label").textContent = ctaLabel;
+      document.getElementById("modal-whatsapp-cta").href = buildWhatsAppUrl(waMessage);
+      document.getElementById("modal-icon").className = `fa-solid ${iconClass}`;
+
+      const modal = document.getElementById("action-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeActionModal() {
+      const modal = document.getElementById("action-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Mobile Career Role Tab Switcher
+    function switchCareerTab(tab) {
+      const panel8 = document.getElementById("career-panel-nism8");
+      const panel15 = document.getElementById("career-panel-nism15");
+      const btn8 = document.getElementById("tab-btn-nism8");
+      const btn15 = document.getElementById("tab-btn-nism15");
+
+      if (tab === "nism8") {
+        panel8.classList.remove("hidden");
+        panel8.classList.add("flex");
+        panel15.classList.add("hidden");
+        panel15.classList.remove("flex");
+
+        btn8.className = "gold-gradient-bg text-brandBlack font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer";
+        btn15.className = "bg-brandSurface border border-brandGold/40 text-gray-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer";
+      } else {
+        panel15.classList.remove("hidden");
+        panel15.classList.add("flex");
+        panel8.classList.add("hidden");
+        panel8.classList.remove("flex");
+
+        btn15.className = "gold-gradient-bg text-brandBlack font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer";
+        btn8.className = "bg-brandSurface border border-brandGold/40 text-gray-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg cursor-pointer";
+      }
+    }
+  </script>
+</body>
+</html>
